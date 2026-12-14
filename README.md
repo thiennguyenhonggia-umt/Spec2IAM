@@ -1,28 +1,24 @@
-# Spec2IAM: Neuro-Symbolic IAM Policy Synthesis with CEGIS & Formal Z3 Verification
+# Spec2IAM: A Neuro-Symbolic Compiler for Verified Least-Privilege AWS IAM Policy Synthesis
 
-**Spec2IAM** compiles natural-language architectural specifications (`design.md`) into mathematically verified **Least-Privilege AWS IAM Policies**.
+[![Python 3.11+](https://img.shields.io/badge/Python-3.11%2B-3776AB?logo=python&logoColor=white)]()
+[![AWS Bedrock](https://img.shields.io/badge/Neural%20Layer-Amazon%20Bedrock%20Nova%20Pro-FF9900?logo=amazonaws&logoColor=white)]()
+[![Formal Verification](https://img.shields.io/badge/Formal%20Verifier-Z3%20SMT%20Solver-2563EB)]()
+[![Ontology](https://img.shields.io/badge/Grounding-AWS%20SAR%20Ontology-10B981)]()
+[![License: MIT](https://img.shields.io/badge/License-MIT-slate.svg)]()
 
-## 1. Architecture Overview
-1. **Neural Intent Extraction (Amazon Bedrock):** Parses `design.md` into a structured `SpecIntentGraph` using strict Pydantic tool schemas.
-2. **Deterministic Symbolic Grounding (AWS SAR Ontology):** Maps intents to official AWS SAR actions, resolves fine-grained ARNs, and enforces context conditions (`aws:SecureTransport`, `aws:SourceVpc`).
-3. **CEGIS & Z3 SMT Formal Verification:** Iteratively patches missing runtime permissions via CEGIS and proves via **Z3 Theorem Prover** (`UNSAT`) zero privilege escalation vectors and zero global wildcard (`*`) data resources.
+**Spec2IAM** is a hallucination-free **Neuro-Symbolic Compiler** that translates natural-language serverless architectural specifications (`design.md`) into mathematically verified, least-privilege **AWS IAM Policies**. By decoupling semantic intent extraction from deterministic ontology grounding and formal SMT theorem proving, Spec2IAM prevents API hallucinations, wildcard resource over-permissioning, and missing transport-layer security constraints.
 
-## 2. Benchmark Results (10 AWS Architectures)
-| Metric | Zero-Shot LLM | **Spec2IAM (Ours)** |
-| ::-- | :---: | :---: |
-| **Z3 Formal Safety Pass Rate** | 50.0% (5/10) | **100.0% (10/10)** |
-| **Ziro-Hallucination Action Rate** | 100.0% | **100.0%** |
-| **Average Compilation Latency** | ~1.91s | **~1.48s** |
+---
 
-![Benchmark Comparison](outputs/benchmark_comparison.png)
+## 1. System Architecture & Neuro-Symbolic Pipeline
 
-## 3. Quick Start
-```bash
-python -m venv .venv
-.venv\Scripts\activate
-pip install boto3 botocore z3-solver pydantic requests pandas matplotlib
-python main.py
-```
-
-## Author
-**Nguyen Hong Gia Thien** — Computer Science Student at University of Management and Technology Ho Chi Minh City (UMT).
+```mermaid
+flowchart LR
+    A[Architectural Spec<br/>design.md] --> B[Stage 1: Neural Extractor<br/>Amazon Bedrock Nova Pro]
+    B -->|Strict Pydantic Tool Schema| C[SpecIntentGraph<br/>Typed AST]
+    C --> D[Stage 2: Symbolic Grounder<br/>AWS SAR Ontology]
+    D -->|Deterministic Action & ARN Resolution| E[Candidate IAM Policy]
+    E --> F{Stage 3: CEGIS &<br/>Z3 SMT Verifier}
+    F -->|SAT: Missing Permission / Violation| G[Counterexample Patcher<br/>Ontology-Bounded]
+    G --> E
+    F -->|UNSAT: Safety Proven| H[Verified Least-Privilege Policy<br/>+ Formal Proof Certificate]
