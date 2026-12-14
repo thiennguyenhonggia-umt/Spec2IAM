@@ -1,0 +1,65 @@
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Sid": "Stmt03CompilerLambda",
+      "Effect": "Allow",
+      "Action": [
+        "bedrock:CreateFoundationModelAgreement",
+        "bedrock:DeleteFoundationModelAgreement",
+        "bedrock:PutFoundationModelEntitlement"
+      ],
+      "Resource": "*"
+    },
+    {
+      "Sid": "Stmt04CompilerLambda",
+      "Effect": "Allow",
+      "Action": [
+        "dynamodb:StartAwsBackupJob"
+      ],
+      "Resource": "arn:aws:dynamodb:ap-southeast-2:123456789012:table/KiroJobsTable"
+    },
+    {
+      "Sid": "CegisPatch03",
+      "Effect": "Allow",
+      "Action": [
+        "s3:PutObject"
+      ],
+      "Resource": "arn:aws:s3:::kiro-spec-artifacts/specs/demo/design.md",
+      "Condition": {
+        "Bool": {
+          "aws:SecureTransport": "true"
+        }
+      }
+    },
+    {
+      "Sid": "CegisPatch04",
+      "Effect": "Allow",
+      "Action": [
+        "s3:GetObject"
+      ],
+      "Resource": "arn:aws:s3:::kiro-spec-artifacts/specs/demo/design.md",
+      "Condition": {
+        "Bool": {
+          "aws:SecureTransport": "true"
+        }
+      }
+    },
+    {
+      "Sid": "CegisPatch05",
+      "Effect": "Allow",
+      "Action": [
+        "dynamodb:PutItem"
+      ],
+      "Resource": "arn:aws:dynamodb:ap-southeast-2:123456789012:table/KiroJobsTable"
+    },
+    {
+      "Sid": "CegisPatch06",
+      "Effect": "Allow",
+      "Action": [
+        "dynamodb:UpdateItem"
+      ],
+      "Resource": "arn:aws:dynamodb:ap-southeast-2:123456789012:table/KiroJobsTable"
+    }
+  ]
+}

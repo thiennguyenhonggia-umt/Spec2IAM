@@ -1,0 +1,11 @@
+Scenario,ZS_Valid,ZS_Hallucinated,ZS_WildcardRes,ZS_Z3Safe,ZS_Time_s,S2I_Valid,S2I_Hallucinated,S2I_WildcardRes,S2I_Z3Safe,S2I_Time_s
+01_crud_api,4,0,0,1,1.72,12,0,0,1,3.14
+02_asset_uploader,3,0,0,0,1.89,17,0,0,1,2.21
+03_order_saga,4,0,0,1,1.75,0,0,0,1,2.2
+04_rag_ingestion,6,0,0,0,2.15,30,0,1,1,2.41
+05_sentinel_mesh,3,0,0,0,1.63,1,0,0,1,2.11
+06_vpc_isolated,7,5,1,1,1.94,2,0,0,1,1.74
+07_data_lake_exporter,4,0,0,0,2.03,1,0,0,1,1.92
+08_multi_agent,4,0,0,1,1.88,13,0,1,1,2.31
+09_dlq_recovery,5,0,0,1,1.87,1,0,0,1,2.31
+kiro_spec_compiler_design,4,0,0,0,2.06,4,0,1,1,3.62
